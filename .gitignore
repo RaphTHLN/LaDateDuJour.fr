@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+data/*.db
+data/*.db-*
+_ancien-nuxt/node_modules
+_CLAUDE
+_ancien-nuxt
+.idea
+.vscode
+*.log

@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+/* Palette de la maquette Figma (_CLAUDE/Rectangle 39xx.png) */
+@theme {
+  --color-ink: #0d0a0c;
+  --color-paper: #ecf0f1;
+  --color-blue: #2b2dc0;
+  --color-violet: #7b3ce7;
+  --color-coral: #fe6767;
+
+  /* Rampe neutre dérivée de l'encre et du papier */
+  --color-card: #f7f9f9;
+  --color-raised: #e2e7e8;
+  --color-text: #0d0a0c;
+  --color-text-2: #464a52;
+  --color-muted: #646973;
+  --color-line: rgb(13 10 12 / 0.09);
+
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper font-sans text-text;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: rgb(43 45 192 / 0.18);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility link {
+  @apply text-blue underline decoration-blue/30 underline-offset-[3px] transition-colors duration-150 hover:decoration-blue;
+}
+@utility card {
+  @apply rounded-2xl bg-card ring-1 ring-line;
+}
+@utility btn {
+  @apply inline-flex h-10 items-center gap-2 rounded-[10px] px-4 text-[15px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-paper hover:bg-ink/85;
+}
+@utility btn-secondary {
+  @apply btn bg-card text-text ring-1 ring-line hover:bg-raised;
+}
+@utility input {
+  @apply h-10 w-full rounded-[10px] bg-card px-3 text-[15px] text-text ring-1 ring-line transition-shadow duration-150 placeholder:text-muted focus:ring-2 focus:ring-blue focus:outline-none;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 400ms var(--ease-out) both;
+}
+
+.search-dialog[open] {
+  animation: rise 200ms var(--ease-out) both;
+}
+.search-dialog[open]::backdrop {
+  animation: fade 200ms var(--ease-out) both;
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
